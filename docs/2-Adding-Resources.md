@@ -101,3 +101,4 @@ addResources(server);
 export { server };
 ```
 
+Running the server again we should be able to get the different resources
