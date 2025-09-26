@@ -1,0 +1,30 @@
+{
+  "name": "mcp-getting-started",
+  "version": "1.0.0",
+  "description": "Get started with creating a MCP Server",
+  "keywords": [
+    "mcp",
+    "ai",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "Rickard Hole Falck",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js ",
+    "dev": "concurrently \"tsc --watch\" \"node --env-file-if-exists=.env --watch dist/index.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.2",
+    "express": "^5.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.2",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2"
+  }
+}
