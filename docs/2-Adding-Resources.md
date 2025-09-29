@@ -4,6 +4,8 @@ For MCP Servers we can expose resources to clients/AI tools for them to use.
 
 A resource should be something more or less static or not complex. It does support parameters, but these should be more look at as navigation. Imagine you have a cook book. This book is a resource. You can also create a resource just listing all of the recepies, and you can create a dynamic resource which relies on the recepie you have selected. Files and folders are also good examples of what are typical resources.
 
+## Creating Resources
+
 Now lets add resources to our MCP Server. We start by creating a file for our resource implementation in the `mcp` folder called `resources.ts`. We will use the helper files here to have some data to work with.
 
 Lets imagine that we have a company that are using drones for various activities. We are creating an AI system to help manage these. Giving the AI information about these drones can be a useful feature for us, so let's create some resources for providing this information.
@@ -50,7 +52,7 @@ function addResources(server: McpServer) {
             list: undefined,
             complete: {
                 model: (value, context) => {
-                    return drones.map(drone => drone.model)
+                    return drones.map(drone => drone.model.replace(" ", "-"));
                 }
             }
         }),
@@ -61,7 +63,7 @@ function addResources(server: McpServer) {
         // Handle the request as before, but now we also fetch the expected parameter
         (uri, {model}) => {
             // We search the drones for the specific model and returns it.
-            const drone = drones.find(d => d.model === model);
+            const drone = drones.find(d => d.model.replace(" ", "-") === model);
             return {
                 contents: [
                     {
@@ -78,6 +80,8 @@ function addResources(server: McpServer) {
 
 export { addResources }
 ```
+
+## Adding the Resources to the MCP Server
 
 The next step is to import this function to the MCP server instance and use it to register the resources on the MCP Server.
 After doing so the `src/mcp/server.ts` should look something like this.
@@ -102,3 +106,19 @@ export { server };
 ```
 
 Running the server again we should be able to get the different resources
+
+## Checking out the resources
+
+If we for example go to the `mcp.json` file where the MCP is set up like before, we can browse the resources ![Resource Selection](/docs/images/drop-down-resources.png) 
+
+Clicking this we should see the two resources we just created.
+
+![Resource List](/docs/images/browse-resources.png)
+
+Clicking the `Get Drone` resource we can see that it requires a parameter. We can also see that it has autocompletion enabled for this parameter.
+
+![Resource Parameter](/docs/images/resource-selection.png)
+
+Clicking on one of the options should give us the information about that specific drone.
+
+![Resource Result](/docs/images/resource.png)

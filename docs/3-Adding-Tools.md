@@ -5,6 +5,8 @@ The tools have a much wide use-case, and is today better implemented in most AI 
 
 The tools can fetch new information, perform searches, and also perform actions. Examples of such actions could be to update an issue in Jira or a work item in Azure DevOps, creating a pull request on GitHub etc. The usability doesn't end there, basically you can let it perform any action you are able to program it to perform
 
+## Creating Tools
+
 Let us start with some simple tools for our drone management system that we have been building up in the previous sections. As before we start by creating a new file in the `mcp` folder, this time called `tools.ts`.
 
 ```typescript
@@ -80,6 +82,8 @@ export { registerTools }
 
 The code above creates two tools, one for listing all drones and one for listing drones based on specific requirements. The second tool also defines an input schema using `zod` to validate the input parameters.
 
+## Adding the Tools to the MCP Server
+
 The next step is to import this function to the MCP server instance and use it to register the tools on the MCP Server.
 
 ```typescript
@@ -104,3 +108,18 @@ registerTools(server);
 // Exporting the server so that we can use it in other parts of our application
 export { server };
 ```
+
+## Checking out the tools
+
+Running the server again we should be able to call the different tools.
+This should be visible from the mcp.json file where the connection is defined.
+
+![MCP Tools in mcp.json](/docs/images/tools-added.png)
+
+Using GitHub Copilot we can make sure to call the tool we want to use by explicitly mentioning it in the prompt.
+
+![Tool usage in GitHub Copilot](/docs/images/referencing-tool.png)
+
+This should result in the tool being called and the result being used in the response.
+
+![Tool result in GitHub Copilot](/docs/images/tool-calling.png)
